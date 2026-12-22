@@ -21,9 +21,13 @@ Si le jeu ne marche plus, touche « History » sur le fichier, ouvre la version 
 > N'invente pas de fonction : tu peux utiliser seulement celles déjà présentes dans ce fichier et celles de la liste ci-dessous.
 > Le texte est en français parlé, au tutoiement, sans faute, et valable pour une fille comme pour un garçon.
 >
-> Fonctions communes : `carte(html)` une carte, `dos(html)` un dos de carte, `mid(html)` un écran centré, `btn(texte, action, valeur, 'main' ou 'alt')` un bouton, `gens([[prénom, numéro]], action)` la grille des joueurs, `q(texte)` le texte d'une question, `tete(prénom)` le grand médaillon, `scores(prénoms, points)`, `perd(g, texte)` la pénalité du dernier, `rejouer()`, `pan(titre, html)` un bloc de réglages, `choix([[clé, titre, explication]], action, choisi)`, `draw(clé, liste)` tire une carte sans répétition, `penalty()`, `lastOne(g)` finit la partie, `son(fréquence, durée)`, `rnd(n)`, `mix(liste)`, `esc(texte)`, `render()`.
+> Fonctions communes : `carte(html)` une carte, `dos(html)` un dos de carte, `mid(html)` un écran centré, `btn(texte, action, valeur, 'main' ou 'alt')` un bouton, `gens([[prénom, numéro]], action)` la grille des joueurs, `q(texte)` le texte d'une question, `tete(prénom)` le grand médaillon, `scores(prénoms, points)`, `perd(g, texte)` la pénalité du dernier, `rejouer()`, `pan(titre, html)` un bloc de réglages, `choix([[clé, titre, explication]], action, choisi)`, `draw(clé, liste)` tire une carte sans répétition, `penalty()`, `lastOne(g)` finit la partie, `joueSon('nom')` avec un nom parmi carte, tinte, bon, rate, compte, top, coeur, boum, vrai, faux, jeton, revele, fini, gagne, `mienne('...')` pioche une carte ajoutée par les joueurs, `rnd(n)`, `mix(liste)`, `esc(texte)`, `render()`.
 > L'état de la partie est dans `g` : `g.s` l'étape, `g.pl` les prénoms, `g.i` le joueur en cours, `g.pts` les points.
 
 ## Changer seulement les cartes
+
+Depuis l'appli, sans GitHub : Réglages, puis « Mes cartes ». Tu peux y coller une liste entière, une carte par ligne. Ces cartes restent sur ton téléphone.
+
+Pour les changer pour tout le monde, il faut passer par le fichier.
 
 Pas besoin de Gemini : les cartes sont en haut du fichier, une par ligne, entre guillemets, avec une virgule à la fin. Ajoute, enlève ou corrige une ligne, puis « Commit changes ».

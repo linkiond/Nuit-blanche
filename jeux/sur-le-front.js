@@ -127,7 +127,7 @@ hot:{n:"Hot 18+",r:"Décrivez, mais gardez vos vêtements.",w:[
 FR.mix.w=[...new Set(Object.entries(FR).filter(([k])=>!['mix','mime','chant','hot','sbk'].includes(k)).flatMap(([,t])=>t.w))];
 
 /* ---------- Mécanique ---------- */
-const umw=g=>{g.w.push([draw('fr'+g.th,FR[g.th].w),false])};
+const umw=g=>{g.w.push([mienne('um')||draw('fr'+g.th,FR[g.th].w),false])};
 /* Taille du mot selon sa longueur, écran tenu à l'horizontale */
 function taille(w){const W=Math.max(innerWidth,innerHeight)*.84,H=Math.min(innerWidth,innerHeight),l=Math.max(...w.split(/[ -]/).map(x=>x.length),3);return Math.round(Math.min(H*.36,W/(l*.6),Math.sqrt(W*H*.55/(w.length*.7))))}
 /* Inclinaison : pente vaut 1 écran vers le plafond, -1 vers le sol, 0 à la verticale */
@@ -141,12 +141,12 @@ async function capte(){const R=window.DeviceOrientationEvent?.requestPermission;
 async function active(){moMsg='Un instant...';render();if(!await capte()){let p=null;try{p=await Promise.race([window.claude?.use?.('permissions'),attend(6000)]);if(p)await p.request(['motion'])}catch(e){}
  if(!await capte())moNo=true}moMsg='';if(S.g?.s==='pret')render()}
 const capteur=()=>pente!=null?'<p class="dim">Inclinaison active. Vers le sol, trouvé. Vers le plafond, tu passes.</p>':moMsg?`<p class="dim">${moMsg}</p>`:moNo?'<p class="dim">L\'inclinaison ne marche pas ici. La personne en face touche l\'écran, à droite pour trouvé, à gauche pour passer.</p>':btn("Activer l'inclinaison",'ummo','','alt');
-function verdict(g,ok){if(g.fl||g.s!=='play')return;g.w[g.w.length-1][1]=ok;g.fl=ok?1:2;g.flt=Date.now()+650;if(ok){son(660);son(990,.22,.1)}else son(220,.25);render()}
-function fini(g){if(g.w.length&&g.w[g.w.length-1][1]===false&&g.w.length>1&&!g.fl)g.w[g.w.length-1].push('fin');g.fl=0;g.s='sum';son(330,.3);son(262,.3,.25);son(196,.6,.5);last=performance.now()+500}
+function verdict(g,ok){if(g.fl||g.s!=='play')return;g.w[g.w.length-1][1]=ok;g.fl=ok?1:2;g.flt=Date.now()+650;joueSon(ok?'bon':'rate');render()}
+function fini(g){if(g.w.length&&g.w[g.w.length-1][1]===false&&g.w.length>1&&!g.fl)g.w[g.w.length-1].push('fin');g.fl=0;g.s='sum';joueSon('fini');last=performance.now()+500}
 addEventListener('resize',()=>{if(S.g?.s==='play'&&S.v==='game')render()});
 
 ajoute('um',{
- nom:"Sur le front", min:2,
+ nom:"Sur le front", min:2, son:true,
  joueurs:"2 à 12 joueurs",
  accroche:"Les autres voient le mot, pas toi.",
  regles:{
@@ -160,7 +160,7 @@ ajoute('um',{
   fin:"Un point par mot trouvé. Deux tours chacun, un seul à partir de 7 joueurs."},
  options:{th:'mix'},
  /* début de partie : pl = les prénoms, o = les choix */
- depart(pl,o){return {s:'pret',n:0,t2:pl.length>6?1:2,i:rnd(pl.length),pl,pts:pl.map(()=>0),th:o.th in FR?o.th:'mix',w:[]}},
+ depart(pl,o){return {s:'pret',n:0,t2:o.umt2||(pl.length>6?1:2),i:rnd(pl.length),pl,pts:pl.map(()=>0),th:o.th in FR?o.th:'mix',w:[]}},
  /* écran à afficher selon l'étape g.s */
  ecran(g){const n=g.pl[g.i],th=FR[g.th];
  if(g.s==='pret')return `<div class="in">${carte(`<p class="dim">Tour ${Math.floor(g.n/g.pl.length)+1} sur ${g.t2}</p>${tete(n)}`,'court')}${pan('Choisis ton thème',`<div class="chips">${Object.entries(FR).map(([k,x])=>chip(x.n,'umth',k,g.th===k)).join('')}</div><p class="dim"><b>Pour les autres.</b> ${th.r}</p>`)}${capteur()}<div class="go">${btn("C'est parti",'umpose','','main tall','','joue')}</div></div>`;
@@ -172,7 +172,7 @@ ajoute('um',{
   umth(x,g){g.th=S.opt.th=x},
   ummo(){active()},
   umback(_,g){g.s='pret'},
-  umpose(_,g){audio();g.s='pose';g.go=0},
+  umpose(_,g){g.s='pose';g.go=0},
   umf(_,g){verdict(g,true)},
   ump(_,g){verdict(g,false)},
   umstop(_,g){fini(g)},
@@ -180,12 +180,13 @@ ajoute('um',{
   umok(_,g){g.pts[g.i]+=g.w.filter(x=>x[1]).length;g.i=(g.i+1)%g.pl.length;if(++g.n>=g.pl.length*g.t2)lastOne(g);else g.s='pret'}
  },
  valide:g=>FR[g.th]&&g.t2,
+ traits:g=>({mots:g.pts}),
  tic(g,now){const droit=pente==null||Math.abs(pente)<.4;
   if(g.s==='pose'){if(!droit)g.go=0;else if(!g.go)g.go=now+3600;const n=g.go?Math.ceil((g.go-now)/1000):0;
-   if(g.go&&now>=g.go){g.w=[];g.fl=0;umw(g);g.end=now+60000;g.s='play';pret=true;son(880,.35);render();return}
-   if($('compte'))$('compte').textContent=n&&n<4?n:'\u00a0';if(n!==sec){sec=n;if(n&&n<4)son(520,.1)}return}
+   if(g.go&&now>=g.go){g.w=[];g.fl=0;umw(g);g.end=now+60000;g.s='play';pret=true;joueSon('top');render();return}
+   if($('compte'))$('compte').textContent=n&&n<4?n:'\u00a0';if(n!==sec){sec=n;if(n&&n<4)joueSon('compte')}return}
   if(g.s!=='play')return;const l=Math.ceil((g.end-now)/1000);
   if(l<=0){fini(g);render();return}
   if(g.fl&&now>g.flt&&droit){g.fl=0;umw(g);render();return}
-  if($('chrono'))$('chrono').textContent=l;if(l!==sec){sec=l;if(l<=5)son(520,.08)}}
+  if($('chrono'))$('chrono').textContent=l;if(l!==sec){sec=l;if(l<=5)joueSon('compte')}}
 });

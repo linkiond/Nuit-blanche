@@ -116,13 +116,13 @@ h:{n:"Hot 18+",w:[
 /* ---------- Mécanique ---------- */
 /* durée de la mèche, en secondes */
 const BT={c:['Courte',10,20],n:['Normale',20,45],l:['Longue',45,90],h:['Surprise',10,90]};
-const boQ=g=>{g.q=draw('bo'+g.k,BO[g.k].w);g.s='bq'};
+const boQ=g=>{g.q=mienne('bo')||draw('bo'+g.k,BO[g.k].w);g.s='bq'};
 function boFin(g){g.pt='';const m=Math.max(...g.x),l=g.pl.filter((_,i)=>g.x[i]===m);if(m&&l.length===1){g.lose=l[0];g.pt=penalty()}g.s='end'}
-function boum(){if(S.son!=='off')try{const n=ac.sampleRate*.9,b=ac.createBuffer(1,n,ac.sampleRate),d=b.getChannelData(0);for(let i=0;i<n;i++)d[i]=(Math.random()*2-1)*((1-i/n)**3);const o=ac.createBufferSource(),f=ac.createBiquadFilter();f.type='lowpass';f.frequency.value=700;o.buffer=b;o.connect(f).connect(ac.destination);o.start()}catch(e){}try{navigator.vibrate?.(600)}catch(e){}}
+function boum(){joueSon('boum');try{navigator.vibrate?.(600)}catch(e){}}
 let tac=0;
 
 ajoute('bo',{
- nom:"La bombe", min:2,
+ nom:"La bombe", min:2, son:true,
  joueurs:"2 à 12 joueurs",
  accroche:"Réponds, passe le téléphone, prie.",
  regles:{
@@ -138,24 +138,26 @@ ajoute('bo',{
  /* choix proposés avant de jouer */
  reglages:o=>pan('Quel paquet ?',choix(Object.entries(BO).map(([k,l])=>[k,l.n]),'bok',o.bo))+pan('Durée de la mèche',choix(Object.entries(BT).map(([k,[t,a,b]])=>[k,t,`${a} à ${b} secondes`]),'bot',o.bt)+'<p class="dim">Le moment exact reste secret, évidemment.</p>'),
  /* début de partie : pl = les prénoms, o = les choix */
- depart(pl,o){const g={k:o.bo in BO?o.bo:'t',i:rnd(pl.length),pl,x:pl.map(()=>0)};boQ(g);return g},
+ depart(pl,o){const g={k:o.bo in BO?o.bo:'t',i:rnd(pl.length),pl,mx:o.bmx||3,x:pl.map(()=>0)};boQ(g);return g},
  /* écran à afficher selon l'étape g.s */
  ecran(g){
  if(g.s==='bq')return mid(`${carte(`<p class="dim">Le thème</p>${q(g.q)}<p class="dim">Une réponse, puis tu passes à gauche.</p>`)}<p>${esc(g.pl[g.i])} commence avec le téléphone</p>${btn('Allumer la mèche','boa','','main tall','','feu')}${btn('Autre thème','boc','','alt','','autre')}`);
  if(g.s==='bp')return mid(`<p class="big nu" style="margin-top:auto">${esc(g.q)}</p><p class="nu">Réponds et passe</p>`);
  if(g.s==='bx')return `<i id="flash"></i>`+mid(`<p class="boum nu">Boum</p><p class="q nu">Qui avait le téléphone ?</p>${gens(g.pl.map((p,i)=>[p,i]),'box')}`);
- if(g.s==='bg')return mid(`${carte(`<p class="dim">${esc(g.pl[g.i])}, ${g.x[g.i]} ${g.x[g.i]>1?'explosions':'explosion'} sur 3</p>${q(g.pt)}`)}${btn('Manche suivante','bon','','main tall','','suiv')}`);
+ if(g.s==='bg')return mid(`${carte(`<p class="dim">${esc(g.pl[g.i])}, ${g.x[g.i]} ${g.x[g.i]>1?'explosions':'explosion'} sur ${g.mx||3}</p>${q(g.pt)}`)}${btn('Manche suivante','bon','','main tall','','suiv')}`);
  const x=[...g.x];return `<div class="in"><h2>Fin de partie</h2><div class="tab">${g.pl.map((n,i)=>[n,x[i]]).sort((a,b)=>a[1]-b[1]).map(([n,x],i,l)=>`<div class="sc${x===l[0][1]?' un':''}">${ava(n)}<span>${esc(n)}</span><b>${x} boum</b></div>`).join('')}</div>${perd(g,`${esc(g.lose)} a tout fait sauter`)}${rejouer()}</div>`},
  actions:{
   bok(x){S.opt.bo=x},
   bot(x){S.opt.bt=x},
   boc(_,g){boQ(g)},
-  boa(_,g){audio();{const [,a,b]=BT[S.opt.bt]||BT.n;g.du=1000*a+rnd(1000*(b-a))}g.go=Date.now()+g.du;tac=0;g.s='bp'},
-  box(x,g){g.i=+x;g.x[g.i]++;g.pt=S.pen==='points'?'L\'explosion suffit comme punition.':penalty();if(g.x[g.i]>=3){g.lose=g.pl[g.i];g.s='end'}else g.s='bg'},
+  boa(_,g){{const [,a,b]=BT[S.opt.bt]||BT.n;g.du=1000*a+rnd(1000*(b-a))}g.go=Date.now()+g.du;tac=0;g.s='bp'},
+  box(x,g){g.i=+x;g.x[g.i]++;g.pt=S.pen==='points'?'L\'explosion suffit comme punition.':penalty();if(g.x[g.i]>=(g.mx||3)){g.lose=g.pl[g.i];g.s='end'}else g.s='bg'},
   bon(_,g){boQ(g)}
  },
  fin:boFin,
+ /* pour la soirée : du meilleur au pire, et ce qui compte pour les portraits */
+ bilan:g=>g.x.map(x=>-x), traits:g=>({boum:g.x}),
  tic(g,now){if(g.s!=='bp')return;
   if(now>=g.go){g.s='bx';boum();last=performance.now()+800;render()}
-  else if(now>=tac){const x=(g.go-now)/g.du;son(x<.25?940:720,.05);bat(x);tac=now+Math.max(230,300+600*x)}}
+  else if(now>=tac){const x=(g.go-now)/g.du;joueSon('coeur',x);try{navigator.vibrate?.(35)}catch(e){}bat(x);tac=now+Math.max(330,360+640*x)}}
 });

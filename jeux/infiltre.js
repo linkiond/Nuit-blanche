@@ -172,5 +172,7 @@ ajoute('inf',{
   found(_,g){winInf(g,'f')},
   miss(_,g){check(g)}
  },
+ bilan:g=>g.win?g.p.map(x=>+(g.win==='c'?x.r==='c':g.win==='f'?x.r==='f':x.r!=='c')):null,
+ traits:g=>({infiltre:g.p.map(x=>+(g.win&&g.win!=='c'&&x.r!=='c'&&(g.win!=='f'||x.r==='f')))}),
  sansscore:true
 });

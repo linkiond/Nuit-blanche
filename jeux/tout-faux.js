@@ -124,7 +124,7 @@ x:[
 function newTf(g){g.f=rnd(2)===1;g.q=Math.random()<.22?[draw('tfa',TF.x),null]:draw('tf',TF.q);g.go=Date.now()+700+g.q[0].length*38+rnd(900);g.s='tfq'}
 
 ajoute('tf',{
- nom:"Tout faux", min:2,
+ nom:"Tout faux", min:2, son:true,
  joueurs:"2 à 12 joueurs",
  accroche:"Vert, réponds juste. Rouge, réponds faux.",
  regles:{
@@ -138,7 +138,7 @@ ajoute('tf',{
   fin:"Bien vu, +1. Raté ou parti avant la couleur, -1. Le plus de points après 20 questions."},
  options:{},
  /* début de partie : pl = les prénoms, o = les choix */
- depart(pl,o){return {v:4,nq:20,s:'tfi',pl,pts:pl.map(()=>0),k:1}},
+ depart(pl,o){return {v:4,nq:o.nq||20,s:'tfi',pl,pts:pl.map(()=>0),k:1}},
  /* écran à afficher selon l'étape g.s */
  ecran(g){
  if(g.s==='tfi')return mid(`${carte(`<p class="q">Posez le téléphone au milieu, à plat</p><p>Lisez la question, attendez la couleur, criez. La première personne qui parle joue.</p><div class="duo2" style="width:100%"><div class="v">Vert<small>Réponds juste</small></div><div class="r">Rouge<small>Réponds faux</small></div></div><p class="dim">Question absurde ? Criez « ${CRI} »</p>`)}${btn("C'est parti",'tfgo','','main tall','','joue')}`);
@@ -149,9 +149,10 @@ ajoute('tf',{
  actions:{
   tfgo(_,g){g.k=1;newTf(g)},
   tfsuite(_,g){if(++g.k>g.nq)lastOne(g);else newTf(g)},
-  tfv(x,g){const [i,p]=x.split('|').map(Number);if(i>=0){g.pts[i]+=p;if(p>0){son(660,.1);son(990,.16,.08)}else son(200,.25)}g.der=[i,p];g.go=Date.now()+1150;g.s='tfn'}
+  tfv(x,g){const [i,p]=x.split('|').map(Number);if(i>=0){g.pts[i]+=p;joueSon(p>0?'bon':'rate')}g.der=[i,p];g.go=Date.now()+1150;g.s='tfn'}
  },
  valide:g=>g.v===4,
- tic(g,now){if(g.s==='tfq'&&now>=g.go){g.s='tfs';if(g.f){son(190,.3);son(150,.3,.06)}else{son(880,.12);son(1175,.2,.08)}render()}
+ traits:g=>({reflexe:g.pts.map(x=>Math.max(0,x))}),
+ tic(g,now){if(g.s==='tfq'&&now>=g.go){g.s='tfs';joueSon(g.f?'faux':'vrai');render()}
   else if(g.s==='tfn'&&now>=g.go){A.tfsuite('',g);render()}}
 });

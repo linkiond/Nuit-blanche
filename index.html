@@ -20,7 +20,7 @@
 <body>
 <canvas id="decor" aria-hidden="true"></canvas>
 <main id="home">
-<header><h1 id="logo">Nuit blanche</h1></header>
+<header><button class="rond" id="bso" data-a="sel" data-x="so" aria-label="La soirée"></button><h1 id="logo">Nuit blanche</h1><button class="rond" id="breg" data-a="open" data-x="reg" aria-label="Réglages"></button></header>
 <section id="scene" aria-label="Glisse pour changer de jeu"><button class="cotes" data-a="tourne" data-x="-1" aria-label="Jeu précédent"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M15 5l-7 7 7 7"/></svg></button><button id="centre" data-a="fiche" aria-label="Jouer"></button><button class="cotes" data-a="tourne" data-x="1" aria-label="Jeu suivant"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M9 5l7 7-7 7"/></svg></button></section>
 <div id="cartel" aria-live="polite"><div><h2 id="titre"></h2><p id="acc"></p><p id="nbj"></p></div></div>
 <div class="row" id="lance"></div>
@@ -31,10 +31,14 @@
 <script src="emblemes.js"></script>
 <script src="decor.js"></script>
 <script src="chess.js"></script>
+<script src="sons.js"></script>
 <script src="moteur.js"></script>
+<script src="soiree.js"></script>
+<script src="mescartes.js"></script>
 <script src="jeux/commun.js"></script>
 <script src="jeux/questions.js"></script>
 <script src="jeux/action-ou-verite.js"></script>
+<script src="jeux/question-decalee.js"></script>
 <script src="jeux/pris-sur-le-fait.js"></script>
 <script src="jeux/sur-le-front.js"></script>
 <script src="jeux/tout-faux.js"></script>

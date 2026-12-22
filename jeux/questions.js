@@ -457,7 +457,7 @@ const PAQ={base:'Pour tout le monde',v2:'Plus cash',amis:'Entre potes',date:'Pre
 function palier(h){const n=h.length,x=Math.random(),t=a=>{let s=0;for(const [k,p] of a)if(x<(s+=p))return k;return a[a.length-1][0]};
  if(n>2&&h.slice(-3).every(q=>q[1]==='t'))return 'l';
  return n<3?'l':n<8?t([['a',.85],['l',.15]]):n<15?t([['p',.7],['a',.2],['l',.1]]):t([['t',.6],['p',.25],['a',.08],['l',.07]])}
-function nextQ(g){const k=g.d==='m'?palier(g.h):g.d;g.h.push([draw('qs'+g.p+k,QS[g.p][k]),k]);g.i=g.h.length-1}
+function nextQ(g){if(g.nb&&g.h.length>=g.nb){g.s='end';return}const x=mienne('qs');if(x){g.h.push([x,'z']);g.i=g.h.length-1;return}const k=g.d==='m'?palier(g.h):g.d;g.h.push([draw('qs'+g.p+k,QS[g.p][k]),k]);g.i=g.h.length-1}
 
 ajoute('qs',{
  nom:"Questions", min:0,
@@ -475,9 +475,10 @@ ajoute('qs',{
  /* choix proposés avant de jouer */
  reglages:(o)=>pan('Quel paquet ?',choix(Object.entries(QS).map(([k,p])=>[k,p.n,PAQ[k]]),'qp',o.qp))+pan("Jusqu'où on va ?",choix(Object.entries(DEP).map(([k,l])=>[k,l,DEPT[k]]),'qd',o.qd)+('mpt'.includes(o.qd)?'<p class="dim">On peut toujours dire « pas ce soir », sans se justifier.</p>':'')),
  /* début de partie : pl = les prénoms, o = les choix */
- depart(pl,o){const g={s:'q',p:o.qp,d:o.qd,h:[],i:0};nextQ(g);return g},
+ depart(pl,o){const g={s:'q',p:o.qp,d:o.qd,nb:o.qnb||0,h:[],i:0};nextQ(g);return g},
  /* écran à afficher selon l'étape g.s */
- ecran(g){const [x,k]=g.h[g.i];return mid(`${carte(`<p class="dim">${QS[g.p].n}, ${DEP[k].toLowerCase()}</p>${q(x)}`)}${btn('Carte suivante','qn','','main tall','','suiv')}<div class="row">${btn('Précédente','qb','','alt',g.i?'':'disabled','retour')}${btn('Autre paquet','cfg','','alt','','autre')}</div>${virer()}`)},
+ ecran(g){if(g.s==='end')return mid(carte(`<p class="dim">${QS[g.p].n}</p>${q('Celles qui restent en tête, vous pouvez y revenir quand vous voulez.')}<p>Ce jeu ne compte pas dans les scores.</p>`)+rejouer());
+ const [x,k]=g.h[g.i],n=g.nb&&g.i>=g.nb-1;return mid(`${carte(`<p class="dim">${k==='z'?'Une carte à vous':`${QS[g.p].n}, ${DEP[k].toLowerCase()}`}${g.nb?`, ${g.i+1} sur ${g.nb}`:''}</p>${q(x)}`)}${btn(n?'On a fini':'Carte suivante','qn','','main tall','','suiv')}<div class="row">${btn('Précédente','qb','','alt',g.i?'':'disabled','retour')}${g.so?btn('Terminer','soips','','alt','','drap'):btn('Autre paquet','cfg','','alt','','autre')}</div>${virer()}`)},
  actions:{
   qp(x){S.opt.qp=x},
   qd(x){S.opt.qd=x},

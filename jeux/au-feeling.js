@@ -95,7 +95,7 @@ ajoute('af',{
   fin:"Complètement à côté, le guide prend la pénalité. À la fin, le meilleur guide gagne."},
  options:{},
  /* début de partie : pl = les prénoms, o = les choix */
- depart(pl,o){const g={i:rnd(pl.length),n:0,t2:pl.length*(pl.length<4?3:pl.length<6?2:1),pl,pts:pl.map(()=>0)};afQ(g);return g},
+ depart(pl,o){const g={i:rnd(pl.length),n:0,t2:pl.length*(o.aft||(pl.length<4?3:pl.length<6?2:1)),pl,pts:pl.map(()=>0)};afQ(g);return g},
  /* écran à afficher selon l'étape g.s */
  ecran(g){const n=g.pl[g.i];
  if(g.s==='afg')return show?mid(`${carte(`<p class="dim">${esc(n)}, vise le blanc</p>${cadran(null,g.p)}${bouts(g.q)}<p class="dim">Un seul indice à voix haute, qui tombe pile à cet endroit. Pas de chiffre, pas les mots de la carte.</p>`)}${btn("C'est dit, je cache",'afh','','main tall')}${btn('Autre carte','afc','','alt','','autre')}`):gate(n,`Manche ${g.n+1} sur ${g.t2}, c'est toi le guide`);
@@ -105,7 +105,8 @@ ajoute('af',{
  actions:{
   afc(_,g){afQ(g);show=true},
   afh(_,g){g.s='afv'},
-  afr(_,g){const d=Math.abs(g.v-g.p);g.r=d<=4?4:d<=10?3:d<=17?2:0;g.pts[g.i]+=g.r;g.pt=g.r?'':S.pen==='points'?'Un point en moins.':penalty();if(!g.r&&S.pen==='points')g.pts[g.i]--;g.s='afr'},
+  afr(_,g){const d=Math.abs(g.v-g.p);g.r=d<=4?4:d<=10?3:d<=17?2:0;g.pts[g.i]+=g.r;g.pt=g.r?'':S.pen==='points'?'Un point en moins.':penalty();if(!g.r&&S.pen==='points')g.pts[g.i]--;g.s='afr';joueSon(g.r>2?'gagne':g.r?'revele':'rate')},
   afn(_,g){g.i=(g.i+1)%g.pl.length;if(++g.n>=g.t2)lastOne(g);else afQ(g)}
- }
+ },
+ traits:g=>({feeling:g.pts.map(x=>Math.max(0,x))})
 });

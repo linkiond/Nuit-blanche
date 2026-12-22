@@ -107,7 +107,7 @@ d:{n:"Costaud",p:3,w:[
 };
 
 ajoute('cg',{
- nom:"Sans Google", min:2,
+ nom:"Sans Google", min:2, son:true,
  joueurs:"2 à 12 joueurs",
  accroche:"Culture G, à toi de choisir le niveau.",
  regles:{
@@ -120,18 +120,19 @@ ajoute('cg',{
   fin:"De 3 à 5 tours selon le nombre de joueurs. Le plus de points gagne."},
  options:{},
  /* début de partie : pl = les prénoms, o = les choix */
- depart(pl,o){return {s:'cgi',i:rnd(pl.length),n:0,t2:pl.length<5?5:pl.length<8?4:3,pl,pts:pl.map(()=>0)}},
+ depart(pl,o){return {s:'cgi',i:rnd(pl.length),n:0,t2:o.cgt||(pl.length<5?5:pl.length<8?4:3),pl,bon:pl.map(()=>0),pts:pl.map(()=>0)}},
  /* écran à afficher selon l'étape g.s */
  ecran(g){const n=g.pl[g.i];
  if(g.s==='cgi')return mid(`${carte(`<p class="dim">Tour ${Math.floor(g.n/g.pl.length)+1} sur ${g.t2}</p>${tete(n)}<p>Quel niveau ?</p>`)}<div class="list">${Object.entries(CG).map(([k,l])=>btn(`${l.n}, ${l.p} ${l.p>1?'points':'point'}`,'cgq',k,k==='f'?'main':'alt')).join('')}</div>`);
  if(g.s==='cgq'||g.s==='cgr'){const f=g.s==='cgr',ok=g.ch===g.c;return `<div class="in">${carte(`${f?`<p class="big">${ok?'Bien joué !':g.ch==null?'Trop tard':'Raté'}</p>`:`<div class="meche"><i style="animation-delay:-${Math.max(0,20-(g.end-Date.now())/1000).toFixed(2)}s"></i></div><p id="chr3" role="timer" aria-live="off" ></p>`}${q(g.q)}`,'court')}<div class="list">${g.o.map((x,i)=>f&&i!==g.c&&i!==g.ch?'':btn(esc(x),f?'':'cga',i,`alt rep${f?i===g.c?' bon':' non':''}`,f?'disabled':'',f?i===g.c?'ok':'non':'')).join('')}</div>${f?`<p style="text-align:center">${ok?`${CG[g.l].p} ${CG[g.l].p>1?'points':'point'} pour ${esc(n)}`:'Zéro point'}</p>${btn('Joueur suivant','cgn','','main tall','','suiv')}`:''}</div>`}
  return fin(g,'1, 2 ou 3 points selon le niveau.')},
  actions:{
-  cgq(x,g){audio();const [q,v,...f]=draw('cg'+x,CG[x].w).split('|');g.l=x;g.q=q;g.o=mix([v,...f]);g.c=g.o.indexOf(v);g.ch=null;g.end=Date.now()+20000;g.s='cgq'},
-  cga(x,g){g.ch=+x;const ok=g.ch===g.c;if(ok){g.pts[g.i]+=CG[g.l].p;son(660);son(990,.22,.1)}else son(220,.3);g.s='cgr'},
+  cgq(x,g){const [q,v,...f]=draw('cg'+x,CG[x].w).split('|');g.l=x;g.q=q;g.o=mix([v,...f]);g.c=g.o.indexOf(v);g.ch=null;g.end=Date.now()+20000;g.s='cgq'},
+  cga(x,g){g.ch=+x;const ok=g.ch===g.c;if(ok){g.pts[g.i]+=CG[g.l].p;joueSon('bon');if(g.bon)g.bon[g.i]++}else joueSon('rate');g.s='cgr'},
   cgn(_,g){g.i=(g.i+1)%g.pl.length;if(++g.n>=g.t2*g.pl.length)lastOne(g);else g.s='cgi'}
  },
  tic(g,now){if(g.s!=='cgq')return;const l=Math.ceil((g.end-now)/1000);
-  if(l<=0){g.ch=null;g.s='cgr';son(220,.3);last=performance.now()+400;render()}
-  else if($('chr3')){$('chr3').textContent=l;if(l!==sec){sec=l;if(l<=5)son(520,.08)}}}
+  if(l<=0){g.ch=null;g.s='cgr';joueSon('rate');last=performance.now()+400;render()}
+  else if($('chr3')){$('chr3').textContent=l;if(l!==sec){sec=l;if(l<=5)joueSon('compte')}}},
+ traits:g=>({culture:g.bon||[]})
 });

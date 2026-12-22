@@ -16,7 +16,8 @@ const PF_TITRES={
  g:"Flemme olympique",
  c:"Un avis sur tout",
  j:"Radar à jalousie",
- k:"Pot de colle"};
+ k:"Pot de colle",
+ z:"Cas à part"};
 const PF={
 l:{n:"Léger",w:[
   "r|Dire « j'arrive » en sortant à peine de la douche",
@@ -144,11 +145,11 @@ c:{n:"Couple",w:[
 /* ---------- Mécanique ---------- */
 /* La catégorie la plus fréquente gagne, la plus récente en cas d'égalité */
 function portrait(l){if(!l.length)return 'Casier vierge. Louche.';const n={};l.forEach(c=>n[c]=(n[c]||0)+1);const m=Math.max(...Object.values(n));return PF_TITRES[[...l].reverse().find(c=>n[c]===m)]}
-function pfNext(g){if(++g.n>=12)return pfEnd(g);g.q=draw('pf'+g.p,PF[g.p].w).split('|');g.s='pfq'}
+function pfNext(g){if(++g.n>=(g.nb||12))return pfEnd(g);const x=mienne('pf');g.q=x?['z',x]:draw('pf'+g.p,PF[g.p].w).split('|');g.s='pfq'}
 function pfEnd(g){g.pt='';const m=Math.max(...g.cl.map(l=>l.length)),t=g.pl.filter((_,i)=>g.cl[i].length===m);if(m&&t.length===1){g.lose=t[0];g.pt=penalty()}g.s='end'}
 
 ajoute('pf',{
- nom:"Pris sur le fait", min:2,
+ nom:"Pris sur le fait", min:2, son:true,
  joueurs:"2 à 12 joueurs",
  accroche:"Une sale habitude, et tout le monde pointe.",
  regles:{
@@ -164,10 +165,10 @@ ajoute('pf',{
  /* choix proposés avant de jouer */
  reglages:o=>pan('Quel paquet ?',choix(Object.entries(PF).map(([k,l])=>[k,l.n]),'pfk',o.pf)),
  /* début de partie : pl = les prénoms, o = les choix */
- depart(pl,o){const g={s:'pfq',p:o.pf in PF?o.pf:'l',n:-1,k:0,pl,cl:pl.map(()=>[])};pfNext(g);return g},
+ depart(pl,o){const g={s:'pfq',p:o.pf in PF?o.pf:'l',nb:o.pfn||12,n:-1,k:0,pl,cl:pl.map(()=>[])};pfNext(g);return g},
  /* écran à afficher selon l'étape g.s */
  ecran(g){const n=g.pl[g.k],h=g.q?.[1],duo=g.pl.length===2;
- if(g.s==='pfq')return mid(`${carte(`<p class="dim">${PF[g.p].n}, carte ${g.n+1} sur 12</p>${q(h)}<p class="dim">Qui fait ça ?</p>`)}${btn('3, 2, 1, pointez','pf3','','main tall','','main')}${btn('Passer la carte','pfs','','alt','','suiv')}${virer()}`);
+ if(g.s==='pfq')return mid(`${carte(`<p class="dim">${g.q[0]==='z'?'Une carte à vous':PF[g.p].n}, ${g.n+1} sur ${g.nb||12}</p>${q(h)}<p class="dim">Qui fait ça ?</p>`)}${btn('3, 2, 1, pointez','pf3','','main tall','','main')}${btn('Passer la carte','pfs','','alt','','suiv')}${virer()}`);
  if(g.s==='pfc')return mid(`${carte(`${q(h)}<p id="pfc" class="big" style="font-size:7rem;line-height:1">3</p><p class="dim">Prépare ton doigt</p>`)}`);
  if(g.s==='pfv')return `<i id="flash"></i>`+mid(`<p class="dim">${esc(h)}</p><p class="q">${duo?'Vous avez pointé qui ?':'Qui a le plus de doigts sur soi ?'}</p><p class="dim">${duo?"Pas d'accord ? Chacun donne un exemple, et vous tranchez.":'Égalité ? Un exemple chacun, et vous tranchez.'}</p>${gens(g.pl.map((p,i)=>[p,i]),'pfe')}${btn('Personne, carte suivante','pfn','','alt','','suiv')}`);
  if(g.s==='pfe')return mid(`${carte(`<p class="dim">${esc(h)}</p>${tete(n)}<p>Tu assumes ou tu nies ?</p>`)}<div class="row">${btn("J'assume",'pfa','','main','','ok')}${btn('Je nie','pfd','','alt','','non')}</div>`);
@@ -176,7 +177,7 @@ ajoute('pf',{
  return `<div class="in"><h2>Les portraits</h2><div class="tab">${g.pl.map((p,i)=>[p,g.cl[i]]).sort((a,b)=>b[1].length-a[1].length).map(([p,l])=>`<div class="sc" style="align-items:center">${ava(p)}<div style="line-height:1.25"><div style="font-size:1.18rem;font-weight:500;color:var(--or2)">${portrait(l)}</div><div class="dim">${esc(p)}, ${l.length} ${l.length>1?'dossiers':'dossier'}</div></div></div>`).join('')}</div>${perd(g,`${esc(g.lose)} a le plus gros casier`)}${rejouer()}</div>`},
  actions:{
   pfk(x){S.opt.pf=x},
-  pf3(_,g){audio();g.go=Date.now()+2700;g.s='pfc'},
+  pf3(_,g){g.go=Date.now()+2700;g.s='pfc'},
   pfe(x,g){g.k=+x;g.s='pfe'},
   pfa(_,g){g.cl[g.k].push(g.q[0]);pfNext(g)},
   pfd(_,g){g.s='pfd'},
@@ -184,10 +185,11 @@ ajoute('pf',{
   pfs(_,g){g.n--;pfNext(g)},
   pfp(_,g){g.cl[g.k].push(g.q[0]);if(S.pen==='points'){g.cl[g.k].push(g.q[0]);g.pt='Le dossier compte double.'}else g.pt=penalty();g.s='pfp'}
  },
- vire(g){S.ban.push(g.q.join('|'));g.n--;pfNext(g)},
+ vire(g){S.ban.push(g.q[0]==='z'?g.q[1]:g.q.join('|'));g.n--;pfNext(g)},
  fin:pfEnd,
+ bilan:g=>g.cl.map(l=>-l.length), traits:g=>({casier:g.cl.map(l=>l.length)}),
  /* appelé dix fois par seconde, pour le 3, 2, 1 */
  tic(g,now){if(g.s!=='pfc')return;const n=Math.ceil((g.go-now)/900);
-  if(n<=0){g.s='pfv';son(1046,.4);last=performance.now()+350;render()}
-  else{if($('pfc'))$('pfc').textContent=n;if(n!==sec){sec=n;son(523,.12)}}}
+  if(n<=0){g.s='pfv';joueSon('top');last=performance.now()+350;render()}
+  else{if($('pfc'))$('pfc').textContent=n;if(n!==sec){sec=n;joueSon('compte')}}}
 });

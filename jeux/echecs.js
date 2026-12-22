@@ -12,12 +12,12 @@ const DESSIN={p:'<circle cx="22.5" cy="14.500" r="5.500"/><path d="M18.500 20h8l
 const piece=(t,c,px,tete)=>`<svg viewBox="0 0 45 45" class="${c==='w'?'pb':'pn'}${tete?' tete':''}"${px?` style="width:${px}px;height:${px}px"`:''} aria-hidden="true">${DESSIN[t]}${SOCLE}</svg>`;
 let ecC=null,ecK='';
 function echiquier(g){const k=g.mv.join(' ');if(!ecC||ecK!==k){ecC=new Chess();g.mv.forEach(m=>ecC.move(m));ecK=k}return ecC}
-function ecJoue(g,m){const c=echiquier(g),x=c.move(m);if(!x)return;g.mv.push(x.san);ecK=g.mv.join(' ');g.sel=null;g.pr=null;audio();son(x.captured?300:520,.07);
+function ecJoue(g,m){const c=echiquier(g),x=c.move(m);if(!x)return;g.mv.push(x.san);ecK=g.mv.join(' ');g.sel=null;g.pr=null;joueSon(x.captured?'prise':'pose');
  const q=x.color==='w'?'Les blancs gagnent':'Les noirs gagnent';
  if(c.in_checkmate())g.res=`Échec et mat. ${q}`;else if(c.in_stalemate())g.res='Pat. Match nul';else if(c.insufficient_material())g.res='Plus assez de pièces. Match nul';else if(c.in_threefold_repetition())g.res='Trois fois la même position. Match nul';else if(c.in_draw())g.res='Cinquante coups sans prise. Match nul';else return;g.s='end'}
 
 ajoute('ec',{
- nom:"Échecs", min:0,
+ nom:"Échecs", min:0, son:true,
  joueurs:"2 joueurs",
  accroche:"À deux sur le même téléphone.",
  regles:{

@@ -187,7 +187,7 @@ ajoute('av',{
  /* choix proposés avant de jouer */
  reglages:o=>pan('Quel niveau ?',choix(Object.entries(AV).map(([k,l])=>[k,l.n,NIV[k]]),'lvl',o.lvl)),
  /* début de partie : pl = les prénoms, o = les choix */
- depart(pl,o){return {s:'pick',i:rnd(pl.length),pl,lvl:o.lvl,st:pl.map(()=>0),pts:pl.map(()=>0)}},
+ depart(pl,o){return {s:'pick',i:rnd(pl.length),pl,lvl:o.lvl,nt:0,mt:o.avt||0,ose:pl.map(()=>0),vrai:pl.map(()=>0),dit:pl.map(()=>0),st:pl.map(()=>0),pts:pl.map(()=>0)}},
  /* écran à afficher selon l'étape g.s */
  ecran(g){const n=g.pl[g.i];
  if(g.s==='pick'){const f=g.st[g.i]>=2;return mid(`${carte(`<p class="dim">Niveau ${AV[g.lvl].n.toLowerCase()}</p>${tete(n)}<p>${f?'Deux vérités de suite. Là, tu n\'as plus le choix.':'À toi de choisir'}</p>`)}<div class="row">${btn('Action','card','a','main tall')}${btn('Vérité','card','v','main tall',f?'disabled':'')}</div>${btn('Au hasard','card','r','alt',f?'disabled':'','des')}`)}
@@ -196,12 +196,13 @@ ajoute('av',{
  return `<div class="in"><h2>Fin de partie</h2>${scores(g.pl,g.pts)}${rejouer()}</div>`},
  actions:{
   lvl(x){S.opt.lvl=x},
-  card(x,g){const k=x==='r'?'av'[rnd(2)]:x,o=g.pl.filter((_,i)=>i!==g.i),J=o[rnd(o.length)];g.k=k;g.j=J;g.raw=draw(g.lvl+k,AV[g.lvl][k],pourDeux);g.q=g.raw.replace(/(\b[dq]u?e )?\{j\}/g,(m,p)=>{const v=/^[aeiouyhàâéèêëîïôöù]/i.test(J);return p?(v?p.slice(0,-2)+"'":p)+J:J});g.s='card'},
+  card(x,g){const k=x==='r'?'av'[rnd(2)]:x,o=g.pl.filter((_,i)=>i!==g.i),J=o[rnd(o.length)];g.k=k;g.j=J;g.raw=mienne('av'+k)||draw(g.lvl+k,AV[g.lvl][k],pourDeux);g.q=g.raw.replace(/(\b[dq]u?e )?\{j\}/g,(m,p)=>{const v=/^[aeiouyhàâéèêëîïôöù]/i.test(J);return p?(v?p.slice(0,-2)+"'":p)+J:J});g.s='card'},
   av2(_,g){if(!g.raw?.includes('{j}'))g.chg=1;A.card(g.k,g)},
-  done(_,g){g.pts[g.i]++;g.st[g.i]=g.k==='v'?g.st[g.i]+1:0;A.avnext(_,g)},
-  refuse(_,g){g.pt=penalty(g.i);g.s='pen'},
-  avnext(_,g){g.chg=0;g.i=(g.i+1)%g.pl.length;g.s='pick'}
+  done(_,g){g.pts[g.i]++;const c=g[g.k==='a'?'ose':'vrai'];if(c)c[g.i]++;g.st[g.i]=g.k==='v'?g.st[g.i]+1:0;A.avnext(_,g)},
+  refuse(_,g){if(g.dit)g.dit[g.i]++;g.pt=penalty(g.i);g.s='pen'},
+  avnext(_,g){g.chg=0;if(g.mt&&++g.nt>=g.mt){g.s='end';return}g.i=(g.i+1)%g.pl.length;g.s='pick'}
  },
  vire(g){S.ban.push(g.raw);A.card(g.k,g)},
- fin(g){g.s='end'}
+ fin(g){g.s='end'},
+ traits:g=>({ose:g.ose||[],vrai:g.vrai||[],refus:g.dit||[]})
 });

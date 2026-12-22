@@ -77,13 +77,13 @@ ajoute('mo',{
   fin:"Après 8 manches, ou dès qu'une équipe n'a plus de jetons. La plus riche gagne."},
  options:{},
  /* début de partie : pl = les prénoms, o = les choix */
- depart(pl,o){const g={s:'mot',n:0,pl,tm:[pl,[]],pts:[10,10]};A.mox('',g);return g},
+ depart(pl,o){const g={s:'mot',n:0,nb:o.mon||8,vol:[0,0],pl,tm:[pl,[]],pts:[10,10]};A.mox('',g);return g},
  /* écran à afficher selon l'étape g.s */
  ecran(g){const a=g.n%2,b=1-a;
  if(g.s==='mop')return mid(dos(`<p>Passez le téléphone à</p><p class="big">${eq(g,b)}</p><p class="dim">Trois réponses, une seule est vraie. Vous avez ${jet(g.pts[b])}.</p>`)+btn('Voir les réponses','mop','','main tall'));
  if(g.s==='mot')return page('mo',`${g.tm.map((l,i)=>pan(`Équipe ${i+1}`,`<div class="gens">${l.map(n=>`<div class="qui">${ava(n)}<span>${esc(n)}</span></div>`).join('')}</div>`)).join('')}<p class="dim">Chaque équipe démarre avec 10 jetons.</p>${btn('Mélanger','mox','','alt','','autre')}${btn("C'est bon",'mog','','main tall','','ok')}`);
  if(g.s==='mow')return show?`<div class="in">${carte(`<p class="dim">${eq(g,a)}, l'autre équipe ne regarde pas</p>${q(g.q[0])}<p class="vraie">${esc(g.q[1])}</p>`,'court')}<form id="faux"><p class="dim">Écrivez dans le même style que la vraie réponse, sinon ça se voit.</p><label>Premier mensonge<input id="f1" maxlength="45" autocomplete="off" value="${esc(g.f[0])}"></label><label>Deuxième mensonge<input id="f2" maxlength="45" autocomplete="off" value="${esc(g.f[1])}"></label>${msg?`<p role="alert">${msg}</p>`:''}<button class="main tall">Mélanger les réponses</button></form>${btn('Autre question','moc','','alt','','autre')}</div>`
-  :mid(`${dos(`<p class="dim">Manche ${g.n+1} sur 8, à vous de mentir</p><p class="big">${eq(g,a)}</p><p>Prenez le téléphone sans montrer l'écran.</p>`)}${jetons(g)}${btn('On est prêts','gate','','main tall')}`);
+  :mid(`${dos(`<p class="dim">Manche ${g.n+1} sur ${g.nb||8}, à vous de mentir</p><p class="big">${eq(g,a)}</p><p>Prenez le téléphone sans montrer l'écran.</p>`)}${jetons(g)}${btn('On est prêts','gate','','main tall')}`);
  if(g.s==='mov'){const m=Math.min(3,g.pts[b]);return `<div class="in">${carte(`<p class="dim">${eq(g,b)}, laquelle est vraie ?</p>${q(g.q[0])}`,'court')}<div class="list">${g.o.map((x,i)=>`<button class="alt rep" data-a="moa" data-x="${i}" aria-pressed="${g.ch===i}">${esc(x)}</button>`).join('')}</div><h3>Votre mise, en jetons</h3><div class="chips">${[1,2,3].slice(0,m).map(k=>chip(k,'mom',k,g.m===k)).join('')}</div>${btn(g.ch==null?'Choisissez une réponse':'On valide','mor','','main tall',g.ch==null?'disabled':'')}</div>`}
  if(g.s==='mor'){const ok=g.o[g.ch]===g.q[1];return mid(`${carte(`<p class="big">${ok?'Bien vu !':'Vous avez mordu !'}</p><p>${ok?`${eq(g,b)} gagne ${jet(g.m)}.`:`${eq(g,a)} récupère ${jet(g.m)}.`}</p><p class="dim">${esc(g.q[0])}</p><p class="vraie">${esc(g.q[1])}</p><p class="dim">Source, ${esc(g.q[2])}</p>`)}${jetons(g)}${btn('Continuer','mon','','main tall','','suiv')}`)}
  const d=g.pts[0]-g.pts[1];return `<div class="in"><h2>${d?`Victoire, ${eq(g,d>0?0:1)}`:'Égalité'}</h2>${jetons(g)}${d?perd(g,`Pour ${eq(g,d>0?1:0).replace('Équipe',"l'équipe")}${S.pen==='points'||g.pl.length<3?'':', chacun le sien'}`):''}${rejouer()}</div>`},
@@ -95,8 +95,9 @@ ajoute('mo',{
   mop(_,g){g.ch=null;g.s='mov'},
   moa(x,g){g.ch=+x},
   mom(x,g){g.m=+x},
-  mor(_,g){const b=1-g.n%2,ok=g.o[g.ch]===g.q[1];g.pts[b]+=ok?g.m:-g.m;if(!ok)g.pts[1-b]+=g.m;g.s='mor'},
-  mon(_,g){if(++g.n>=8||g.pts.some(x=>x<=0))moFin(g);else moQ(g)}
+  mor(_,g){const b=1-g.n%2,ok=g.o[g.ch]===g.q[1];g.pts[b]+=ok?g.m:-g.m;if(!ok){g.pts[1-b]+=g.m;(g.vol=g.vol||[0,0])[1-b]++}g.s='mor';joueSon(ok?'bon':'rate')},
+  mon(_,g){if(++g.n>=(g.nb||8)||g.pts.some(x=>x<=0))moFin(g);else moQ(g)}
  },
- fin:moFin
+ fin:moFin,
+ bilan:g=>g.pl.map(n=>g.pts[g.tm[0].includes(n)?0:1]), traits:g=>({mytho:g.pl.map(n=>(g.vol||[0,0])[g.tm[0].includes(n)?0:1])})
 });
