@@ -1,0 +1,176 @@
+/* ==================== L'Infiltré ====================
+   Tout le jeu est dans ce fichier : les cartes, les règles, les écrans et les actions.
+   Le mode d'emploi est dans jeux/LISEZMOI.md */
+
+/* ---------- Cartes ---------- */
+/* [mot d'un camp, mot de l'autre], tirés au sort. Plus ils sont proches, mieux c'est */
+const MOTS=[
+  ["Apéro","Brunch"],
+  ["After","Soirée"],
+  ["Vocal","Appel"],
+  ["Story","Post"],
+  ["Ex","Crush"],
+  ["Selfie","Photo de groupe"],
+  ["Casquette","Bonnet"],
+  ["Jean","Jogging"],
+  ["Chaussettes","Collants"],
+  ["Nutella","Confiture"],
+  ["Miel","Sirop d'érable"],
+  ["Chips","Cacahuètes"],
+  ["Camembert","Brie"],
+  ["Mojito","Caïpirinha"],
+  ["Yoga","Pilates"],
+  ["Muscu","Crossfit"],
+  ["Footing","Randonnée"],
+  ["Volley","Handball"],
+  ["Notaire","Avocat"],
+  ["Facteur","Livreur"],
+  ["Belle-mère","Grand-mère"],
+  ["Cousin","Frère"],
+  ["Jumeaux","Sosies"],
+  ["Tatouage","Piercing"],
+  ["Rouge à lèvres","Gloss"],
+  ["Bâillement","Ronflement"],
+  ["Clown","Mime"],
+  ["Radar","Caméra"],
+  ["Orage","Feu d'artifice"],
+  ["Tente","Hamac"],
+  ["Train","Métro"],
+  ["Bus","Tramway"],
+  ["Avion","Hélicoptère"],
+  ["Moto","Scooter"],
+  ["Uber","Taxi"],
+  ["Salsa","Bachata"],
+  ["Kompa","Zouk"],
+  ["Rap","Slam"],
+  ["Guitare","Ukulélé"],
+  ["Concert","Festival"],
+  ["Karaoké","Chorale"],
+  ["Mer","Océan"],
+  ["Lac","Étang"],
+  ["Île","Presqu'île"],
+  ["Montagne","Volcan"],
+  ["Pluie","Orage"],
+  ["Neige","Grêle"],
+  ["Croissant","Pain au chocolat"],
+  ["Crêpe","Gaufre"],
+  ["Glace","Sorbet"],
+  ["Raclette","Fondue"],
+  ["Burger","Kebab"],
+  ["Coca","Pepsi"],
+  ["Thé","Tisane"],
+  ["Expresso","Cappuccino"],
+  ["Ketchup","Mayonnaise"],
+  ["Champagne","Prosecco"],
+  ["Vodka","Gin"],
+  ["Clémentine","Orange"],
+  ["Citron","Citron vert"],
+  ["Fraise","Framboise"],
+  ["McDo","Burger King"],
+  ["Netflix","Disney+"],
+  ["Instagram","Snapchat"],
+  ["Film","Série"],
+  ["Cinéma","Théâtre"],
+  ["Tinder","Bumble"],
+  ["Crush","Coup de foudre"],
+  ["Bisou","Câlin"],
+  ["Mariage","PACS"],
+  ["Fiançailles","Demande en mariage"],
+  ["Meilleur ami","Confident"],
+  ["Voisin","Colocataire"],
+  ["Policier","Gendarme"],
+  ["Médecin","Infirmier"],
+  ["Serveur","Barman"],
+  ["Prof","Coach"],
+  ["Acteur","Figurant"],
+  ["Lapin","Lièvre"],
+  ["Loup","Renard"],
+  ["Lion","Tigre"],
+  ["Crocodile","Alligator"],
+  ["Abeille","Guêpe"],
+  ["Dauphin","Baleine"],
+  ["Vampire","Loup-garou"],
+  ["Momie","Zombie"],
+  ["Magicien","Sorcier"],
+  ["Hôtel","Auberge de jeunesse"],
+  ["Camping","Bivouac"],
+  ["Valise","Sac de voyage"],
+  ["Boîte de nuit","Bar dansant"],
+  ["Piscine","Jacuzzi"],
+  ["Douche","Bain"],
+  ["Savon","Gel douche"],
+  ["Parfum","Déodorant"],
+  ["Mascara","Eyeliner"],
+  ["Barbe","Moustache"],
+  ["Bague","Bracelet"],
+  ["Pull","Sweat"],
+  ["Manteau","Doudoune"],
+  ["Baskets","Claquettes"],
+  ["Canapé","Fauteuil"],
+  ["Oreiller","Coussin"],
+  ["Couette","Plaid"],
+  ["Escalier","Escalator"],
+  ["Sieste","Grasse matinée"],
+  ["Rêve","Cauchemar"],
+  ["Mensonge","Secret"],
+  ["Noël","Nouvel An"],
+  ["Anniversaire","Crémaillère"],
+  ["Loto","Ticket à gratter"],
+  ["Poker","Blackjack"],
+  ["Échecs","Dames"],
+  ["Tennis","Padel"],
+  ["Ski","Snowboard"],
+  ["Cigarette","Vapoteuse"],
+  ["Espagne","Portugal"],
+  ["Guadeloupe","Martinique"]];
+
+/* ---------- Mécanique ---------- */
+const evilMax=n=>Math.max(1,Math.floor((n-1)/2));
+function winInf(g,w){g.win=w;g.s='end';g.pt=penalty()}
+function check(g){const l=g.p.filter(x=>x.on),c=l.filter(x=>x.r==='c').length;if(c===l.length)return winInf(g,'c');if(c<=1)return winInf(g,'e');
+ g.round++;const f=l.filter(x=>x.r!=='f');g.first=g.p.indexOf(f[rnd(f.length)]);g.s='talk'}
+
+ajoute('inf',{
+ nom:"L'Infiltré", min:3,
+ joueurs:"3 à 12 joueurs",
+ accroche:"Tout le monde a le même mot. Sauf un.",
+ regles:{
+  but:"Trouver qui n'a pas le même mot que les autres.",
+  etapes:[
+   ["Un mot en secret", "Le téléphone passe de main en main. Tu regardes ton mot, tu le caches, tu passes."],
+   ["Un seul mot chacun", "À tour de rôle, dis un mot en rapport avec le tien. Assez clair pour rassurer, assez flou pour ne rien donner."],
+   ["Débattez, puis votez", "À trois, tout le monde pointe quelqu'un. La personne la plus visée est éliminée et son rôle s'affiche."],
+   ["Recommencez", "Encore un tour avec ceux qui restent, jusqu'à ce qu'un camp gagne."]],
+  exemple:"Les civils ont « Mer », l'infiltré a « Océan ». Quelqu'un dit « sable ». C'est un civil sûr de lui, ou l'infiltré qui bluffe ?",
+  fin:"Les civils gagnent s'ils sortent tous les intrus. L'infiltré gagne s'il ne reste qu'un civil, et il ne sait même pas que c'est lui. Le fantôme n'a aucun mot, mais s'il est éliminé il peut gagner en devinant celui des civils."},
+ options:{inf:1,ghost:false},
+ /* choix proposés avant de jouer */
+ reglages:(o,n)=>{if(n<3)return '';const m=evilMax(n);o.inf=Math.min(o.inf,m);if(o.inf+1>m)o.ghost=false;return pan('Combien d\'infiltrés ?',`<div class="chips">${Array.from({length:m},(_,i)=>chip(i+1,'ninf',i+1,o.inf===i+1)).join('')}</div>`)+pan('Avec un fantôme ?',choix([['0','Sans','Juste les infiltrés'],['1','Avec','Quelqu\'un n\'a aucun mot',m<2]],'ghost',o.ghost?1:0)+(m<2?'<p class="dim">Le fantôme arrive à partir de 5 joueurs.</p>':''))},
+ /* début de partie : pl = les prénoms, o = les choix */
+ depart(pl,o){const w=mix(draw('mots',MOTS)),r=mix(pl.map((_,i)=>i<o.inf?'i':i===o.inf&&o.ghost?'f':'c')),p=pl.map((n,i)=>({n,r:r[i],on:true})),f=p.filter(x=>x.r!=='f');
+  return {s:'deal',i:0,p,w:{c:w[0],i:w[1]},round:1,first:p.indexOf(f[rnd(f.length)])}},
+ /* écran à afficher selon l'étape g.s */
+ ecran(g){const p=g.p,a=p.map((x,i)=>[x,i]).filter(([x])=>x.on),l=a.map(([x,i])=>[x.n,i]);
+ if(g.s==='deal'||g.s==='peek'){const x=p[g.i];
+  if(!show)return gate(x.n,g.s==='deal'?`Mot ${g.i+1} sur ${p.length}`:'Revoir son mot');
+  return mid(carte(x.r==='f'?`<p class="dim">${esc(x.n)}, tu es</p><p class="big">Le fantôme</p><p>Tu n'as pas de mot. Écoute, bluffe, devine.</p>`:`<p class="dim">${esc(x.n)}, ton mot</p><p class="big">${esc(g.w[x.r])}</p><p class="dim">Retiens-le, puis cache-le.</p>`)+btn('Cacher',g.s==='deal'?'dealt':'talk','','main tall'))}
+ if(g.s==='talk')return `<div class="in">${carte(`<p class="dim">Tour ${g.round}</p><div class="grand">${ava(p[g.first].n)}</div>${q(p[g.first].n+' commence')}<p>Un seul mot chacun, puis on débat.</p>`,'court')}${btn('Passer au vote','vote','','main tall','','main')}${pan('Mot oublié ? Touche ton nom',gens(l,'peek'))}</div>`;
+ if(g.s==='vote')return `<div class="in"><h2>Qui est éliminé ?</h2><p>Comptez jusqu'à trois et pointez tous en même temps.</p>${gens(l,'elim')}${btn('Égalité, personne ne sort','next','','alt')}</div>`;
+ if(g.s==='out'){const x=p[g.k];return mid(`${carte(`<div class="grand">${ava(x.n)}</div><p>${esc(x.n)} était</p><p class="big">${{c:'Civil',i:'Infiltré',f:'Le fantôme'}[x.r]}</p>${x.r==='f'?'<p>Une dernière chance. Annonce à voix haute le mot des civils.</p>':''}`)}${x.r==='f'?btn('Voir le mot','see','','main tall'):btn('Continuer','next','','main tall','','suiv')}`)}
+ if(g.s==='guess')return mid(`${carte(`<p>Le mot des civils était</p><p class="big">${esc(g.w.c)}</p><p>${esc(p[g.k].n)} l'avait trouvé ?</p>`)}<div class="row">${btn('Oui','found','','main','','ok')}${btn('Non','miss','','alt','','non')}</div>`);
+ return `<div class="in"><h2>Victoire, ${{c:'les civils',e:p.some(x=>x.r==='f')?'les intrus':p.filter(x=>x.r==='i').length>1?'les infiltrés':"l'infiltré",f:'le fantôme'}[g.win]}</h2><div class="tab">${p.map(x=>`<div class="sc${x.r!=='c'?' un':''}">${ava(x.n)}<span>${esc(x.n)}</span><b style="font-size:1.2rem">${x.r==='f'?'Fantôme':esc(g.w[x.r])}</b></div>`).join('')}</div>${perd(g,`Pour les perdants${S.pen==='points'?'':', chacun le sien'}`)}${rejouer()}</div>`},
+ actions:{
+  ninf(x){S.opt.inf=+x},
+  ghost(x){S.opt.ghost=x==='1'},
+  dealt(_,g){if(++g.i>=g.p.length)g.s='talk'},
+  talk(_,g){g.s='talk'},
+  peek(x,g){g.i=+x;g.s='peek'},
+  vote(_,g){g.s='vote'},
+  elim(x,g){g.k=+x;g.p[g.k].on=false;g.s='out'},
+  next(_,g){check(g)},
+  see(_,g){g.s='guess'},
+  found(_,g){winInf(g,'f')},
+  miss(_,g){check(g)}
+ },
+ sansscore:true
+});
