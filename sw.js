@@ -1,5 +1,5 @@
 /* Hors ligne : réseau d'abord pour avoir la dernière version, sinon la copie gardée */
-const V='nuit-625dcf54',F=['./','index.html','cartes.js','chess.js','manifest.webmanifest','icone-180.png','icone-192.png','icone-512.png'];
+const V='nuit-50bb518f',F=['./','index.html','cartes.js','chess.js','affiches.js','manifest.webmanifest','icone-180.png','icone-192.png','icone-512.png'];
 self.addEventListener('install',e=>{self.skipWaiting();e.waitUntil(caches.open(V).then(c=>c.addAll(F)))});
 self.addEventListener('activate',e=>e.waitUntil(caches.keys().then(k=>Promise.all(k.filter(x=>x!==V&&x.startsWith('nuit-')).map(x=>caches.delete(x)))).then(()=>clients.claim())));
 self.addEventListener('fetch',e=>{if(e.request.method!=='GET')return;
