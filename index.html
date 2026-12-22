@@ -24,7 +24,7 @@ button,input{font:inherit;color:inherit}
 button{cursor:pointer;touch-action:manipulation}
 :focus-visible{outline:3px solid var(--ink);outline-offset:3px}
 [hidden]{display:none!important}
-.inf{--c:#ff3d77;--deep:#2b0817}.av{--c:#ffd23f;--deep:#2a1d05}.qs{--c:#7fb0ff;--deep:#0a1836}.tf{--c:#a6e65a;--deep:#14260a}.um{--c:#c9a0ff;--deep:#1e1038}
+.inf{--c:#ff3d77;--deep:#2b0817}.av{--c:#ffd23f;--deep:#2a1d05}.qs{--c:#7fb0ff;--deep:#0a1836}.tf{--c:#a6e65a;--deep:#14260a}.um{--c:#c9a0ff;--deep:#1e1038}.pf{--c:#ff9351;--deep:#2e1406}
 @media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
 </style>
 </head>
@@ -34,15 +34,14 @@ button{cursor:pointer;touch-action:manipulation}
 #home header{padding:30px 28px 26px}
 #home h1{font-size:26px}
 #home header p{margin:6px 0 0;color:var(--dim)}
-#bands{flex:1;display:grid;grid-template-columns:repeat(6,minmax(0,1fr))}
-#bands button{grid-column:span 2}#bands button:nth-child(n+4){grid-column:span 3}
+#bands{flex:1;display:grid;grid-template-columns:repeat(3,minmax(0,1fr))}
 #bands button{border:0;border-radius:0;background:var(--deep);padding:32px 24px 36px;text-align:left;display:flex;flex-direction:column;justify-content:flex-end;gap:8px}
 #bands svg{width:100%;flex:1;min-height:120px;max-height:200px;padding:14px;margin-bottom:auto;fill:none;stroke:var(--c);stroke-width:4;stroke-linecap:round;stroke-linejoin:round}
 #bands .glow{opacity:.2;stroke-width:14}
 #bands b{font-size:21px;font-weight:600;line-height:1.25;color:var(--c)}
 #bands span{color:var(--dim);font-size:15px;line-height:1.45}
 #resume{margin:0 28px 26px}
-@media(max-width:640px){#bands{grid-template-columns:1fr}#bands button:nth-child(n){grid-column:auto}#bands button{display:grid;grid-template-columns:64px minmax(0,1fr);column-gap:24px;row-gap:3px;align-content:center;align-items:center;padding:22px 28px}#bands svg{grid-row:1/3;min-height:0;height:64px;padding:0;margin:0;stroke-width:6}#bands b{align-self:end}#bands span{align-self:start}}
+@media(max-width:640px){#bands{grid-template-columns:1fr}#bands button{display:grid;grid-template-columns:64px minmax(0,1fr);column-gap:24px;row-gap:3px;align-content:center;align-items:center;padding:22px 28px}#bands svg{grid-row:1/3;min-height:0;height:64px;padding:0;margin:0;stroke-width:6}#bands b{align-self:end}#bands span{align-self:start}}
 </style>
 <main id="home">
 <header><h1>Nuit blanche</h1><p>Un seul téléphone, on se le passe.</p></header>
@@ -51,6 +50,7 @@ button{cursor:pointer;touch-action:manipulation}
 <button class="qs" data-a="open" data-x="qs"><svg viewBox="0 0 200 200" aria-hidden="true"><g class="glow"><rect x="66" y="30" width="96" height="140" rx="14" transform="rotate(10 114 100)"/></g><path d="M58 50 40 54q-10 3-8 13l20 96q3 10 13 8l14-3"/><g transform="rotate(10 114 100)"><rect x="66" y="30" width="96" height="140" rx="14"/><path d="M96 84q0-20 18-20t18 18q0 12-11 18-7 4-7 14M114 134v1"/></g></svg><b>Questions</b><span>Du léger au très profond. Originale, V2, Amis, Date, Couple.</span></button>
 <button class="av" data-a="open" data-x="av"><svg viewBox="0 0 200 200" aria-hidden="true"><g class="glow"><circle cx="100" cy="100" r="84"/></g><circle cx="100" cy="100" r="84" stroke-dasharray="2 17"/><g transform="rotate(38 100 100)"><path d="M90 30h20v32q18 12 18 34v66q0 8-8 8H80q-8 0-8-8V96q0-22 18-34z"/><path d="M88 42h24M72 108h56v34H72M86 156v2"/></g></svg><b>Action ou vérité</b><span>Chill, sans filtre ou hot. Tu refuses, tu payes.</span></button>
 <button class="tf" data-a="open" data-x="tf"><svg viewBox="0 0 200 200" aria-hidden="true"><g class="glow"><path d="M100 28c48 0 84 28 84 66s-36 66-84 66q-14 0-27-3l-39 19 11-34C27 130 16 113 16 94c0-38 36-66 84-66z"/></g><path d="M100 28c48 0 84 28 84 66s-36 66-84 66q-14 0-27-3l-39 19 11-34C27 130 16 113 16 94c0-38 36-66 84-66z"/><path d="m76 70 48 48M124 70l-48 48"/></svg><b>Tout faux</b><span>Vert, tu réponds juste. Rouge, tu réponds faux.</span></button>
+<button class="pf" data-a="open" data-x="pf"><svg viewBox="0 0 200 200" aria-hidden="true"><g transform="rotate(-7 100 100)"><g class="glow"><rect x="40" y="22" width="120" height="152" rx="8"/></g><rect x="40" y="22" width="120" height="152" rx="8"/><rect x="55" y="38" width="90" height="92" rx="4"/><circle cx="100" cy="78" r="20"/><path d="M66 130q6-26 34-26t34 26M91 74v2M109 74v2M94 88q6-5 12 0M72 152h56"/></g></svg><b>Pris sur le fait</b><span>Une sale habitude s'affiche. Pointez qui fait ça.</span></button>
 <button class="um" data-a="open" data-x="um"><svg viewBox="0 0 200 200" aria-hidden="true"><g class="glow"><rect x="42" y="22" width="116" height="58" rx="10"/></g><rect x="42" y="22" width="116" height="58" rx="10"/><path d="M66 51h68"/><path d="M52 80v44a48 48 0 0 0 96 0V80"/><path d="M80 112v2M120 112v2M84 142q16 12 32 0M22 38l-10-8M22 62l-12 6M178 38l10-8M178 62l12 6"/></svg><b>Sur le front</b><span>Le téléphone sur le front, les autres te font deviner.</span></button>
 <button class="inf" data-a="open" data-x="inf"><svg viewBox="0 0 200 200" aria-hidden="true"><g class="glow"><path d="M52 92a48 48 0 0 1 96 0v26a48 48 0 0 1-96 0z"/><path d="M36 84h128M66 84l10-44h48l10 44"/></g><path d="M52 92a48 48 0 0 1 96 0v26a48 48 0 0 1-96 0z"/><path d="M36 84h128M66 84l10-44h48l10 44M70 64h60"/><path d="M68 108q14-10 26 0q-12 10-26 0zM106 108q14-10 26 0q-12 10-26 0z"/><path d="M84 142q18 10 34-4M30 192q8-34 48-36M170 192q-8-34-48-36"/></svg><b>L'Infiltré</b><span>Tout le monde a le même mot. Sauf un.</span></button>
 </div>
@@ -83,6 +83,7 @@ h3{margin:14px 0 -8px;font-size:15px;font-weight:500;color:var(--dim)}
 .in:not(.mid)>.main:last-child{margin-top:18px}
 .sc{display:flex;justify-content:space-between;gap:12px;border-bottom:1px solid var(--line);padding:12px 0;text-align:left}
 .mid .chips{justify-content:center}.mid h3{margin:8px 0 -2px}
+#flash{position:fixed;inset:0;z-index:6;background:#fff;opacity:0;pointer-events:none;animation:flash .5s ease-out}@keyframes flash{from{opacity:1}to{opacity:0}}
 #sig{position:fixed;inset:0;z-index:5;width:100%;border:0;border-radius:0;display:flex;flex-direction:column;justify-content:center;align-items:center;gap:26px;color:#fff}
 #sig.ok{background:#128a45}#sig.no{background:#c9301c}
 #sig b{font-size:min(29vw,40vh);font-weight:600;line-height:1}
@@ -103,12 +104,12 @@ details{color:var(--dim);font-size:15px}summary{min-height:44px;display:flex;ali
 <section id="app" hidden aria-live="polite"></section>
 <script src="cartes.js"></script>
 <script>
-const NOMS={inf:"L'Infiltré",av:'Action ou vérité',qs:'Questions',tf:'Tout faux',um:'Sur le front'};
+const NOMS={inf:"L'Infiltré",av:'Action ou vérité',qs:'Questions',tf:'Tout faux',um:'Sur le front',pf:'Pris sur le fait'};
 const PEN={gages:'Gages',points:'Points',gorgees:'Gorgées',aveux:'Confession'};
-const REGLES={inf:"Chacun découvre son mot en secret, puis donne un seul mot en rapport, avant le débat et le vote. L'infiltré a un mot proche du vôtre et il ne le sait pas. Le fantôme n'a aucun mot, mais s'il est éliminé il peut gagner en devinant celui des civils.",av:"Tu choisis action ou vérité, et après deux vérités de suite c'est action obligatoire. Tu peux toujours refuser, mais tu prends la pénalité. Si une carte implique quelqu'un qui dit non, on change de carte et personne ne paye.",tf:"Quelqu'un lit une question ultra facile, puis montre l'écran, vert il faut répondre juste, rouge il faut répondre faux. Seule la première personne qui parle compte, bien vu c'est +1, raté c'est -1. Si la question n'a pas de réponse logique, il faut crier « "+CRI+" ».",um:"Tu poses le téléphone sur ton front, les autres voient le mot et t'aident à le deviner. Trouvé, tu bascules l'écran vers le sol, et pour passer, vers le plafond. T'as une minute, chacun joue deux fois."};
+const REGLES={pf:"Une habitude s'affiche, et à zéro tout le monde pointe en même temps la personne qui fait ça. Elle assume, ou elle nie, mais si quelqu'un sort une preuve elle prend une pénalité. Après 12 cartes, chacun découvre son portrait.",inf:"Chacun découvre son mot en secret, puis donne un seul mot en rapport, avant le débat et le vote. L'infiltré a un mot proche du vôtre et il ne le sait pas. Le fantôme n'a aucun mot, mais s'il est éliminé il peut gagner en devinant celui des civils.",av:"Tu choisis action ou vérité, et après deux vérités de suite c'est action obligatoire. Tu peux toujours refuser, mais tu prends la pénalité. Si une carte implique quelqu'un qui dit non, on change de carte et personne ne paye.",tf:"Quelqu'un lit une question ultra facile, puis montre l'écran, vert il faut répondre juste, rouge il faut répondre faux. Seule la première personne qui parle compte, bien vu c'est +1, raté c'est -1. Si la question n'a pas de réponse logique, il faut crier « "+CRI+" ».",um:"Tu poses le téléphone sur ton front, les autres voient le mot et t'aident à le deviner. Trouvé, tu bascules l'écran vers le sol, et pour passer, vers le plafond. T'as une minute, chacun joue deux fois."};
 /* ---------- État ---------- */
 const $=i=>document.getElementById(i),KEY='nuitblanche1';
-let S={v:'home',pl:[],pen:'gages',opt:{inf:1,ghost:false,lvl:'soft',qp:'base',qd:'m'},used:{},g:null},show=false,msg='',last=0;
+let S={v:'home',pl:[],pen:'gages',opt:{inf:1,ghost:false,lvl:'soft',qp:'base',qd:'m',pf:'l'},used:{},g:null},show=false,msg='',last=0;
 const esc=s=>String(s).replace(/[&<>"']/g,c=>'&#'+c.charCodeAt(0)+';');
 const rnd=n=>Math.floor(Math.random()*n);
 const mix=a=>{a=[...a];for(let i=a.length-1;i>0;i--){const j=rnd(i+1);[a[i],a[j]]=[a[j],a[i]]}return a};
@@ -130,19 +131,28 @@ const DEP={m:'Mélange',l:'Léger',p:'Profond'};
 function setupQs(o){return `<div class="in"><h2>Questions</h2><p class="dim">Tu lis la carte à voix haute, chacun répond ou une seule personne, comme vous voulez. Puis tu passes le téléphone.</p><h3>Paquet</h3><div class="chips">${Object.entries(QS).map(([k,p])=>chip(p.n,'qp',k,o.qp===k)).join('')}</div><h3>Profondeur</h3><div class="chips">${Object.entries(DEP).map(([k,l])=>chip(l,'qd',k,o.qd===k)).join('')}</div>${o.qd==='m'?'<p class="dim">Ça commence tranquille et ça devient de plus en plus profond.</p>':''}${btn('Commencer','start')}</div>`}
 function nextQ(g){const k=g.d==='m'?(Math.random()<Math.min(.75,g.h.length*.06)?'p':'l'):g.d;g.h.push([draw('qs'+g.p+k,QS[g.p][k]),k]);g.i=g.h.length-1}
 function setup(){const t=S.v,o=S.opt,n=S.pl.length;fix();if(t==='qs')return setupQs(o);
- const min=t==='av'||t==='um'?2:3,ok=n>=min;
+ const min=t==='av'||t==='um'||t==='pf'?2:3,ok=n>=min;
  let h=`<div class="in"><h2>${NOMS[t]}</h2><details><summary>Comment on joue</summary><p>${REGLES[t]}</p></details>`;
  h+=`<h3>Joueurs</h3><form id="add"><input id="nom" maxlength="16" placeholder="Prénom" aria-label="Prénom du joueur" autocomplete="off"><button class="main">Ajouter</button></form>`;
  if(msg)h+=`<p role="alert">${msg}</p>`;
  h+=`<div class="chips">${S.pl.map((p,i)=>`<button data-a="del" data-x="${i}" aria-label="Retirer ${esc(p)}">${esc(p)} ✕</button>`).join('')}</div>`;
  if(t==='inf'&&n>=3){const m=evilMax(n);h+=`<h3>Infiltrés</h3><div class="chips">${Array.from({length:m},(_,i)=>chip(i+1,'ninf',i+1,o.inf===i+1)).join('')}</div><h3>Fantôme, sans aucun mot</h3><div class="chips">${chip('Sans','ghost','0',!o.ghost)}${chip('Avec','ghost','1',o.ghost,m<2?'disabled':'')}</div>${m<2?'<p class="dim">Le fantôme arrive à partir de 5 joueurs.</p>':''}`}
  if(t==='av')h+=`<h3>Niveau</h3><div class="chips">${Object.entries(AV).map(([k,l])=>chip(l.n,'lvl',k,o.lvl===k)).join('')}</div>`;
+ if(t==='pf')h+=`<h3>Paquet</h3><div class="chips">${Object.entries(PF).map(([k,l])=>chip(l.n,'pfk',k,o.pf===k)).join('')}</div>`;
  h+=`<h3>Pénalité</h3><div class="chips">${Object.entries(PEN).map(([k,l])=>chip(l,'pen',k,S.pen===k)).join('')}</div>`;
  if(S.pen==='gorgees')h+='<p class="dim">Le soft et l\'eau comptent autant que le reste. Personne ne force personne.</p>';
  h+=btn(ok?'Lancer la partie':`Il faut au moins ${min} joueurs`,'start','','main',ok?'':'disabled');
  return h+'</div>'}
 const fin=(g,t)=>`<div class="in"><h2>Fin de partie</h2><div>${scores(g.pl,g.pts)}</div><p class="dim">${t}</p>${g.pt?`<div class="box"><p><b>${esc(g.lose)} finit dernier</b></p><p>${g.pt}</p></div>`:''}${btn('Rejouer','start')}${btn('Changer les réglages','cfg','','alt')}</div>`;
 const V={
+pf(g){const n=g.pl[g.k],q=g.q?.[1],duo=g.pl.length===2;
+ if(g.s==='pfq')return mid(`<p class="dim">${PF[g.p].n}, carte ${g.n+1} sur 12</p><p class="q" style="font-size:26px">${esc(q)}</p><p style="color:var(--c);font-size:18px">Qui fait ça ?</p>${btn('3, 2, 1, pointez','pf3','','main tall')}${btn('Passer la carte','pfs','','alt')}`);
+ if(g.s==='pfc')return `<div class="in mid"><p class="q" style="font-size:26px">${esc(q)}</p><p id="pfc" class="big" style="font-size:120px;line-height:1.1">3</p><p class="dim" style="margin-bottom:auto">Prépare ton doigt</p></div>`;
+ if(g.s==='pfv')return `<i id="flash"></i>`+mid(`<p class="dim">${esc(q)}</p><p class="q">${duo?'Vous avez pointé qui ?':'Qui a le plus de doigts sur soi ?'}</p><p class="dim">${duo?"Pas d'accord ? Chacun donne un exemple, et vous tranchez.":'Égalité ? Un exemple chacun, et vous tranchez.'}</p><div class="list">${g.pl.map((p,i)=>btn(esc(p),'pfe',i,'alt')).join('')}${btn('Personne, carte suivante','pfn')}</div>`);
+ if(g.s==='pfe')return mid(`<p class="dim">${esc(q)}</p><p class="big">${esc(n)}</p><p>Tu assumes ou tu nies ?</p><div class="row">${btn("J'assume",'pfa')}${btn('Je nie','pfd','','alt')}</div>`);
+ if(g.s==='pfd')return mid(`<p class="dim">${esc(q)}</p><p class="q">${esc(n)} nie tout en bloc</p><p>Quelqu'un a une preuve ? Il faut un exemple précis, avec un lieu ou une date.</p><div class="row">${btn('Preuve donnée','pfp')}${btn('Aucune preuve','pfn','','alt')}</div>`);
+ if(g.s==='pfp')return mid(`<p class="dim">Le dossier était solide, ${esc(n)}</p><p class="q">${g.pt}</p>${btn('Carte suivante','pfn')}`);
+ return `<div class="in"><h2>Les portraits</h2><div class="list">${g.pl.map((p,i)=>[p,g.cl[i]]).sort((a,b)=>b[1].length-a[1].length).map(([p,l])=>`<div class="box"><p class="dim">${esc(p)}, ${l.length} ${l.length>1?'dossiers':'dossier'}</p><p style="font-size:20px;font-weight:600;color:var(--c)">${portrait(l)}</p></div>`).join('')}</div>${g.pt?`<div class="box"><p><b>${esc(g.lose)} a le plus gros casier</b></p><p>${g.pt}</p></div>`:''}${btn('Rejouer','start')}${btn('Changer les réglages','cfg','','alt')}</div>`},
 qs(g){const [q,k]=g.h[g.i];return mid(`<p class="dim">${QS[g.p].n}, ${k==='p'?'profond':'léger'}</p><p class="q" style="font-size:24px">${esc(q)}</p>${btn('Suivante','qn')}<div class="row">${btn('Précédente','qb','','alt',g.i?'':'disabled')}${btn('Autre paquet','cfg','','alt')}</div>`)},
 tf(g){const n=g.pl[g.i];
  if(g.s==='tfi')return mid(`<p class="dim">Lecteur ${g.n+1} sur ${g.pl.length}. Passe le téléphone à</p><p class="big">${esc(n)}</p><div class="box"><p>Tu lis la question à voix haute.</p><p>Tu montres l'écran aux autres, <b style="color:#3ddc7c">vert</b> il faut répondre juste, <b style="color:#ff6a55">rouge</b> il faut répondre faux.</p><p>Tu ne retiens que la première personne qui parle.</p></div>${g.n?`<div>${scores(g.pl,g.pts)}</div>`:''}${btn('Première question','tfgo')}`);
@@ -174,6 +184,11 @@ av(g){const n=g.pl[g.i];
 };
 /* ---------- Actions ---------- */
 function lastOne(g){g.pt='';const m=Math.min(...g.pts),l=g.pl.filter((_,i)=>g.pts[i]===m);if(l.length===1){g.lose=l[0];g.pt=penalty()}g.s='end'}
+/* La catégorie la plus fréquente gagne, la plus récente en cas d'égalité */
+function portrait(l){if(!l.length)return 'Casier vierge. Louche.';const n={};l.forEach(c=>n[c]=(n[c]||0)+1);const m=Math.max(...Object.values(n));return PF_TITRES[[...l].reverse().find(c=>n[c]===m)]}
+function pfNext(g){if(++g.n>=12)return pfEnd(g);g.q=draw('pf'+g.p,PF[g.p].w).split('|');g.s='pfq'}
+function pfEnd(g){g.pt='';const m=Math.max(...g.cl.map(l=>l.length)),t=g.pl.filter((_,i)=>g.cl[i].length===m);if(m&&t.length===1){g.lose=t[0];g.pt=penalty()}g.s='end'}
+function audio(){try{ac=ac||new (window.AudioContext||window.webkitAudioContext)();ac.resume()}catch(e){}}
 function newTf(g){g.w=null;g.f=rnd(2)===1;g.q=Math.random()<.22?[draw('tfa',TF.x),null]:draw('tf',TF.q);g.s='tfq'}
 const umw=g=>{g.w.push([draw('fr'+g.th,FR[g.th].w),false])};
 /* Taille du mot selon sa longueur, écran tenu à l'horizontale */
@@ -201,8 +216,11 @@ home(){S.v='home'},resume(){S.v='game'},open(x){S.v=x;msg=''},cfg(){S.v=S.g.t;S.
 del(x){S.pl.splice(+x,1)},ninf(x){S.opt.inf=+x},ghost(x){S.opt.ghost=x==='1'},lvl(x){S.opt.lvl=x},pen(x){S.pen=x},
 tfgo(_,g){g.k=1;newTf(g)},tfs(_,g){g.s='tfs'},tfj(_,g){g.s='tfj'},tfw(x,g){g.w=+x},
 tfv(x,g){if(g.w!=null)g.pts[g.w]+=+x;if(++g.k<=5)return newTf(g);g.i=(g.i+1)%g.pl.length;if(++g.n>=g.pl.length)lastOne(g);else g.s='tfi'},
+pfk(x){S.opt.pf=x},pf3(_,g){audio();g.go=Date.now()+2700;g.s='pfc'},pfe(x,g){g.k=+x;g.s='pfe'},
+pfa(_,g){g.cl[g.k].push(g.q[0]);pfNext(g)},pfd(_,g){g.s='pfd'},pfn(_,g){pfNext(g)},pfs(_,g){g.n--;pfNext(g)},
+pfp(_,g){g.cl[g.k].push(g.q[0]);if(S.pen==='points'){g.cl[g.k].push(g.q[0]);g.pt='Le dossier compte double.'}else g.pt=penalty();g.s='pfp'},
 umth(x,g){g.th=S.opt.th=x},ummo(){active()},umback(_,g){g.s='pret';eveil(false)},
-umpose(_,g){try{ac=ac||new (window.AudioContext||window.webkitAudioContext)();ac.resume()}catch(e){}g.s='pose';g.go=0;eveil(true)},
+umpose(_,g){audio();g.s='pose';g.go=0;eveil(true)},
 umf(_,g){verdict(g,true)},ump(_,g){verdict(g,false)},umstop(_,g){fini(g)},
 umt(x,g){g.w[x][1]=!g.w[x][1]},umok(_,g){g.pts[g.i]+=g.w.filter(x=>x[1]).length;g.i=(g.i+1)%g.pl.length;if(++g.n>=g.pl.length*2)lastOne(g);else g.s='pret'},
 qp(x){S.opt.qp=x},qd(x){S.opt.qd=x},qn(_,g){if(g.i<g.h.length-1)g.i++;else nextQ(g)},qb(_,g){if(g.i)g.i--},
@@ -212,6 +230,7 @@ start(){const t=S.v==='game'?S.g.t:S.v,pl=[...S.pl],o=S.opt,z=()=>pl.map(()=>0);
  if(t==='av')S.g={t,s:'pick',i:rnd(pl.length),pl,lvl:o.lvl,st:z(),pts:z()};
 
  if(t==='tf')S.g={t,v:2,s:'tfi',n:0,i:rnd(pl.length),pl,pts:z(),k:1};
+ if(t==='pf'){S.g={t,s:'pfq',p:o.pf in PF?o.pf:'l',n:-1,k:0,pl,cl:pl.map(()=>[])};pfNext(S.g)}
  if(t==='um')S.g={t,s:'pret',n:0,i:rnd(pl.length),pl,pts:z(),th:o.th in FR?o.th:'mix',w:[]};
  if(t==='qs'){S.g={t,s:'q',p:o.qp,d:o.qd,h:[],i:0};nextQ(S.g)}
  S.v='game'},
@@ -220,11 +239,11 @@ dealt(_,g){if(++g.i>=g.p.length)g.s='talk'},talk(_,g){g.s='talk'},peek(x,g){g.i=
 elim(x,g){g.k=+x;g.p[g.k].on=false;g.s='out'},next(_,g){check(g)},see(_,g){g.s='guess'},found(_,g){winInf(g,'f')},miss(_,g){check(g)},
 card(x,g){const k=x==='r'?'av'[rnd(2)]:x,o=g.pl.filter((_,i)=>i!==g.i),J=o[rnd(o.length)];g.k=k;g.q=draw(g.lvl+k,AV[g.lvl][k]).replace(/(\b[dq]u?e )?\{j\}/g,(m,p)=>{const v=/^[aeiouyhàâéèêëîïôöù]/i.test(J);return p?(v?p.slice(0,-2)+"'":p)+J:J});g.s='card'},
 done(_,g){g.pts[g.i]++;g.st[g.i]=g.k==='v'?g.st[g.i]+1:0;A.avnext(_,g)},refuse(_,g){g.pt=penalty(g.i);g.s='pen'},avnext(_,g){g.i=(g.i+1)%g.pl.length;g.s='pick'},
-stop(_,g){if(g.t==='tf'||g.t==='um')return lastOne(g);g.s='end'}
+stop(_,g){if(g.t==='pf')return pfEnd(g);if(g.t==='tf'||g.t==='um')return lastOne(g);g.s='end'}
 };
 /* ---------- Rendu ---------- */
 function render(){const home=S.v==='home'||(S.v==='game'&&!S.g);$('home').hidden=!home;$('app').hidden=home;$('resume').hidden=!S.g||S.g.s==='end';
- if(!home){const g=S.g,play=S.v==='game',t=play?g.t:S.v,stop=play&&g.t!=='inf'&&g.s!=='end'&&['pick','pret','tfi'].includes(g.s);
+ if(!home){const g=S.g,play=S.v==='game',t=play?g.t:S.v,stop=play&&g.t!=='inf'&&g.s!=='end'&&['pick','pret','tfi','pfq'].includes(g.s);
   $('app').className=t;$('app').innerHTML=`<div class="top">${btn('Tous les jeux','home','','')}${stop?btn('Terminer','stop','',''):''}</div>`+(play?V[t](g):setup())}
  tick();
  try{localStorage.setItem(KEY,JSON.stringify(S))}catch(e){}}
@@ -236,7 +255,8 @@ document.addEventListener('submit',e=>{e.preventDefault();const n=$('nom').value
  render();$('nom').focus()});
 function fini(g){if(g.w.length&&g.w[g.w.length-1][1]===false&&g.w.length>1&&!g.fl)g.w[g.w.length-1].push('fin');g.fl=0;g.s='sum';eveil(false);son(330,.3);son(262,.3,.25);son(196,.6,.5);last=performance.now()+500}
 let sec=0;
-function tick(){const g=S.g;if(S.v!=='game'||!g)return;if(g.t!=='um')return;const now=Date.now(),droit=pente==null||Math.abs(pente)<.4;
+function tick(){const g=S.g;if(S.v==='game'&&g?.t==='pf'&&g.s==='pfc'){const n=Math.ceil((g.go-Date.now())/900);if(n<=0){g.s='pfv';son(1046,.4);last=performance.now()+350;render()}else{if($('pfc'))$('pfc').textContent=n;if(n!==sec){sec=n;son(523,.12)}}return}
+ if(S.v!=='game'||!g)return;if(g.t!=='um')return;const now=Date.now(),droit=pente==null||Math.abs(pente)<.4;
  if(g.s==='pose'){if(!droit)g.go=0;else if(!g.go)g.go=now+3600;const n=g.go?Math.ceil((g.go-now)/1000):0;
   if(g.go&&now>=g.go){g.w=[];g.fl=0;umw(g);g.end=now+60000;g.s='play';pret=true;son(880,.35);render();return}
   if($('compte'))$('compte').textContent=n&&n<4?n:'\u00a0';if(n!==sec){sec=n;if(n&&n<4)son(520,.1)}return}
